@@ -8,8 +8,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import io.github.romanvht.byedpi.databinding.ActivityMainBinding
 import io.github.romanvht.byedpi.services.ServiceManager
 import io.github.romanvht.byedpi.data.Mode
-import io.github.romanvht.byedpi.services.appStatus
-import io.github.romanvht.byedpi.data.AppStatus
 
 class MainActivity : BaseActivity() {
     private lateinit var binding: ActivityMainBinding
@@ -20,7 +18,7 @@ class MainActivity : BaseActivity() {
                 ServiceManager.start(this, Mode.VPN)
                 Toast.makeText(this, "VPN Запущен!", Toast.LENGTH_SHORT).show()
             } else {
-                Toast.makeText(this, "Вы отклонили доступ к VPN", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Доступ к VPN отклонен", Toast.LENGTH_SHORT).show()
             }
         }
 
@@ -30,34 +28,25 @@ class MainActivity : BaseActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
         
-        setupToolbar()
+        // ВЫЗОВ setupToolbar() УДАЛЕН
 
-        // Настройки
         binding.settingsButton?.setOnClickListener {
-            Toast.makeText(this, "Открываю настройки...", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Настройки", Toast.LENGTH_SHORT).show()
             startActivity(Intent(this, SettingsActivity::class.java))
         }
 
-        // DNS Сканер
         binding.dnsTestButton?.setOnClickListener {
-            Toast.makeText(this, "Открываю DNS Сканер...", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "DNS Сканер", Toast.LENGTH_SHORT).show()
             startActivity(Intent(this, DnsTestActivity::class.java))
         }
 
-        // Кнопка ВКЛ/ВЫКЛ
         binding.statusButtonCard?.setOnClickListener {
-            val (status, _) = appStatus
-            if (status == AppStatus.Running) {
-                ServiceManager.stop()
-                Toast.makeText(this, "VPN Остановлен", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Запуск VPN...", Toast.LENGTH_SHORT).show()
+            val intent = VpnService.prepare(this)
+            if (intent != null) {
+                vpnPermissionLauncher.launch(intent)
             } else {
-                val intent = VpnService.prepare(this)
-                if (intent != null) {
-                    vpnPermissionLauncher.launch(intent)
-                } else {
-                    ServiceManager.start(this, Mode.VPN)
-                    Toast.makeText(this, "VPN Запущен", Toast.LENGTH_SHORT).show()
-                }
+                ServiceManager.start(this, Mode.VPN)
             }
         }
     }
