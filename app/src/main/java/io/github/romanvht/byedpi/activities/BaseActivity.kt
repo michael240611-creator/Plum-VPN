@@ -1,7 +1,10 @@
+// file: app/src/main/java/io/github/romanvht/byedpi/activities/BaseActivity.kt
 package io.github.romanvht.byedpi.activities
 
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
+import com.google.android.material.appbar.MaterialToolbar
+import io.github.romanvht.byedpi.R
 import io.github.romanvht.byedpi.utility.SettingsUtils
 import io.github.romanvht.byedpi.utility.getPreferences
 import io.github.romanvht.byedpi.utility.getStringNotNull
@@ -16,5 +19,15 @@ abstract class BaseActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
     }
 
-    // setupToolbar() полностью удален
+    // Возвращаем функцию, но теперь она безопасная (если Toolbar нет, ничего не ломается)
+    protected fun setupToolbar() {
+        try {
+            val toolbar: MaterialToolbar? = findViewById(R.id.toolbar)
+            if (toolbar != null) {
+                setSupportActionBar(toolbar)
+            }
+        } catch (e: Exception) {
+            // Если Toolbar нет, просто игнорируем
+        }
+    }
 }
