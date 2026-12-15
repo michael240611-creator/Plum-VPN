@@ -1,25 +1,8 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools">
-    
-    <!-- ХАК: Создаем тему, которую ищет система, но которой нет в библиотеке -->
-    <style name="Theme.Material3.DynamicColors.DayNight.NoActionBar" parent="Theme.Material3.Dark.NoActionBar" />
-
-    <!-- Наша основная тема -->
-    <style name="Theme.ByeByeDPI" parent="Theme.Material3.Dark.NoActionBar">
-        <item name="colorPrimary">#FF0000</item>
-        <item name="colorOnPrimary">#000000</item>
-        <item name="colorSecondary">#8B0000</item>
-        <item name="colorOnSecondary">#FFFFFF</item>
-        <item name="android:windowBackground">#0A0000</item>
-        <item name="colorSurface">#1A0000</item>
-        <item name="colorOnSurface">#FFFFFF</item>
-        <item name="android:statusBarColor">#0A0000</item>
-        <item name="android:navigationBarColor">#0A0000</item>
-    </style>
-    
-    <style name="SmallShadowCard">
-        <item name="cardElevation">2dp</item>
-        <item name="cardCornerRadius">8dp</item>
-        <item name="cardUseCompatPadding">true</item>
-    </style>
-</resources>
+<style name="Theme.PlumVPN" parent="Theme.Material3.DayNight.NoActionBar">
+    <item name="colorPrimary">@color/yelloweye_primary</item>
+    <item name="colorOnPrimary">@color/yelloweye_on_primary</item>
+    <item name="android:colorBackground">@color/yelloweye_background</item>
+    <item name="colorSurface">@color/yelloweye_surface</item>
+    <item name="colorOnSurface">@color/yelloweye_text</item>
+    <item name="colorError">@color/yelloweye_error</item>
+</style>
