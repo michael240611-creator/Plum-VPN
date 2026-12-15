@@ -1,5 +1,9 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <color name="icon_color">#0B4680</color>
-    <color name="green_active">#4CAF50</color>
-</resources>
+<color name="yelloweye_primary">#C29B00</color>
+<color name="yelloweye_primary_dim">#8A6E00</color>
+<color name="yelloweye_background">#0F0F0F</color>
+<color name="yelloweye_surface">#1A1A1A</color>
+<color name="yelloweye_surface_alt">#242424</color>
+<color name="yelloweye_on_primary">#000000</color>
+<color name="yelloweye_text">#F5F5F5</color>
+<color name="yelloweye_text_dim">#9E9E9E</color>
+<color name="yelloweye_error">#EF4444</color>
